@@ -1,9 +1,68 @@
 <!-- course-entry-v1 -->
-<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>课程预约 · Book a lesson</title>
-<style>body{font:18px system-ui;background:#f1f6f5;color:#173935;text-align:center;margin:18vh 20px}
-a{display:inline-block;background:#11665d;color:white;padding:14px 24px;border-radius:12px;text-decoration:none}</style>
-<h1>课程预约</h1><a href="https://concert-fax-detail-monsters.trycloudflare.com/login/">进入课表 · Sign in</a>
-<p>请收藏此页。若暂时无法连接，请稍后刷新重试。</p></html>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Book a lesson</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f6f5;color:#173935;font:16px/1.55 system-ui,sans-serif}
+nav:not([hidden]){display:flex;justify-content:center;flex-wrap:wrap;gap:4px;padding:24px 8px}
+button{font:inherit;font-size:15px;background:transparent;border:none;color:#305c56;cursor:pointer;padding:10px 14px;border-radius:24px;min-height:44px}
+button:hover{background:#e3eeeb}
+button[aria-pressed=true]{background:#cfe7df;color:#0c5046;font-weight:600}
+main{max-width:32rem;margin:clamp(32px,13vh,144px) auto 0;padding:0 22px;text-align:center}
+svg{color:#11665d}
+h1{margin:12px 0 26px;font-size:clamp(30px,6vw,42px);line-height:1.2;letter-spacing:-.03em}
+a{display:inline-block;background:#11665d;color:white;padding:14px 32px;border-radius:12px;text-decoration:none;font-weight:600}
+a:hover{background:#084e46}
+:focus-visible{outline:3px solid #bb5914;outline-offset:4px}
+p{color:#476560;margin:24px auto;max-width:22rem;text-wrap:balance}
+</style>
+</head>
+<body>
+<nav aria-label="Language" hidden>
+<button lang="en" aria-pressed="true">English</button>
+<button lang="zh-Hans" aria-pressed="false">简体中文</button>
+<button lang="es" aria-pressed="false">Español</button>
+</nav>
+<main>
+<svg aria-hidden="true" width="46" height="46" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="4" y="6" width="24" height="22" rx="4"/><path d="M4 12h24M10 4v4m12-4v4M11 20l3 3 7-7"/>
+</svg>
+<h1>Book a lesson</h1>
+<a href="https://concert-fax-detail-monsters.trycloudflare.com/login/">Sign in</a>
+<p>Bookmark this page. If you can’t connect, refresh it in a few minutes.</p>
+</main>
+<script>
+const nav = document.querySelector('nav');
+const fields = ['h1','a','p'].map(tag => document.querySelector(tag));
+const translations = new Map([
+  ['en', ['Language', ...fields.map(field => field.textContent)]],
+  ['zh-Hans', ['语言', '课程预约', '登录', '请收藏此页。如果暂时无法连接，请几分钟后刷新重试。']],
+  ['es', ['Idioma', 'Reserva una clase', 'Iniciar sesión', 'Guarda esta página en favoritos. Si no puedes conectarte, vuelve a cargarla en unos minutos.']]
+]);
+function selectLanguage(lang) {
+  if (!translations.has(lang)) lang = 'en';
+  const [label, ...copy] = translations.get(lang);
+  document.documentElement.lang = lang;
+  document.title = copy[0];
+  nav.setAttribute('aria-label', label);
+  for (const button of nav.children) button.setAttribute('aria-pressed', button.lang === lang);
+  fields.forEach((field, i) => { field.textContent = copy[i]; });
+}
+const key = 'course-entry.language';
+for (const button of nav.children) {
+  button.addEventListener('click', () => {
+    selectLanguage(button.lang);
+    try { localStorage.setItem(key, button.lang); } catch {}
+  });
+}
+try { selectLanguage(localStorage.getItem(key)); } catch {}
+nav.hidden = false;
+</script>
+</body>
+</html>
