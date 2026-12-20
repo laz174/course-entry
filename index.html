@@ -6,21 +6,41 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Book a lesson</title>
+<title>Mikan · Lesson Studio</title>
+<meta name="description" content="Book a lesson and check your schedule with Mikan.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mikan">
+<meta property="og:title" content="Mikan · 小橘课表">
+<meta property="og:description" content="Book a lesson · 预约课程 · Reserva una clase">
+<meta property="og:image" content="https://laz174.github.io/course-entry/mikan-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mikan, a smiling orange kitten">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://laz174.github.io/course-entry/mikan-share.png">
+<link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="./mikan.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./mikan-180.png">
+<meta name="apple-mobile-web-app-title" content="Mikan">
+<meta name="theme-color" content="#fff7e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f6f5;color:#173935;font:16px/1.55 system-ui,sans-serif}
-nav:not([hidden]){display:flex;justify-content:center;flex-wrap:wrap;gap:4px;padding:24px 8px}
-button{font:inherit;font-size:15px;background:transparent;border:none;color:#305c56;cursor:pointer;padding:10px 14px;border-radius:24px;min-height:44px}
-button:hover{background:#e3eeeb}
-button[aria-pressed=true]{background:#cfe7df;color:#0c5046;font-weight:600}
-main{max-width:32rem;margin:clamp(32px,13vh,144px) auto 0;padding:0 22px;text-align:center}
-svg{color:#11665d}
-h1{margin:12px 0 26px;font-size:clamp(30px,6vw,42px);line-height:1.2;letter-spacing:-.03em}
-a{display:inline-block;background:#11665d;color:white;padding:14px 32px;border-radius:12px;text-decoration:none;font-weight:600}
-a:hover{background:#084e46}
-:focus-visible{outline:3px solid #bb5914;outline-offset:4px}
-p{color:#476560;margin:24px auto;max-width:22rem;text-wrap:balance}
+body{--paper:#fff7e9;--ink:#492719;--accent:#a4481e;--soft:#ffe6bf;--sub:#745b4e;--button:#fff;margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){body{--paper:#101114;--ink:#f1f2f5;--accent:#ffb76e;--soft:#33271f;--sub:#b0b5c1;--button:#392212}}
+nav:not([hidden]){display:flex;justify-content:center;flex-wrap:wrap;gap:4px;padding:22px 8px}
+button{font:inherit;font-size:14px;background:transparent;border:none;color:var(--sub);cursor:pointer;padding:8px 14px;border-radius:24px;min-height:42px}
+button:hover,button[aria-pressed=true]{background:var(--soft);color:var(--ink)}
+button[aria-pressed=true]{font-weight:650}
+main{max-width:32rem;margin:clamp(22px,10vh,106px) auto 0;padding:0 22px 36px;text-align:center}
+img{display:block;margin:auto;transform:rotate(-6deg)}
+strong{font-size:clamp(40px,8vw,52px);display:block;letter-spacing:-.055em;line-height:1.2;margin-top:6px;font-weight:800}
+h1{margin:8px 0 30px;font-size:21px;line-height:1.35;font-weight:500;color:var(--sub)}
+a{display:inline-flex;gap:16px;align-items:center;justify-content:center;min-width:210px;background:var(--accent);color:var(--button);padding:14px 26px;border-radius:16px;text-decoration:none;font-weight:650}
+a::after{content:"→";font-size:20px;line-height:1}
+a:hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+p{color:var(--sub);font-size:14px;margin:22px auto;max-width:22rem;text-wrap:balance}
 </style>
 </head>
 <body>
@@ -30,9 +50,8 @@ p{color:#476560;margin:24px auto;max-width:22rem;text-wrap:balance}
 <button lang="es" aria-pressed="false">Español</button>
 </nav>
 <main>
-<svg aria-hidden="true" width="46" height="46" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<rect x="4" y="6" width="24" height="22" rx="4"/><path d="M4 12h24M10 4v4m12-4v4M11 20l3 3 7-7"/>
-</svg>
+<img src="./mikan.svg" alt="" width="122" height="122">
+<strong>Mikan</strong>
 <h1>Book a lesson</h1>
 <a href="https://van-consequently-assignments-dancing.trycloudflare.com/login/">Sign in</a>
 <p>Bookmark this page. If you can’t connect, refresh it in a few minutes.</p>
@@ -49,7 +68,7 @@ function selectLanguage(lang) {
   if (!translations.has(lang)) lang = 'en';
   const [label, ...copy] = translations.get(lang);
   document.documentElement.lang = lang;
-  document.title = copy[0];
+  document.title = 'Mikan · ' + ({en:'Lesson Studio', 'zh-Hans':'小橘课表', es:'Mis clases'})[lang];
   nav.setAttribute('aria-label', label);
   for (const button of nav.children) button.setAttribute('aria-pressed', button.lang === lang);
   fields.forEach((field, i) => { field.textContent = copy[i]; });

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>Mikan</title>
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffac46"/><stop offset="1" stop-color="#ff8930"/>
+    </linearGradient>
+    <path id="face" d="M10 55Q7 36 12 16Q14 7 23 11Q36 15 48 27Q63 23 80 27Q92 15 105 11Q114 7 116 16Q121 36 118 55Q125 69 121 85C116 105 93 117 64 117S12 105 7 85Q3 69 10 55Z"/>
+    <clipPath id="mask"><use href="#face"/></clipPath>
+    <g id="eye">
+      <ellipse rx="6.6" ry="9" fill="#412520"/>
+      <circle cx="-1.9" cy="-3.3" r="2.15" fill="white"/>
+    </g>
+  </defs>
+  <use href="#face" fill="url(#fur)"/>
+  <g clip-path="url(#mask)">
+    <path d="M48 23q2 21 8 18q3-1 0-18m2-1q1 26 6 26t6-26m2 1q-3 17 0 18q6 3 8-18M1 53q24 6 23 10q-1 4-20 3m0 4q18 2 18 6t-20 7M127 53q-24 6-23 10q1 4 20 3m0 4q-18 2-18 6t20 7" fill="#df611f"/>
+    <path d="M3 91Q19 84 35 89Q45 92 52 84Q64 72 76 84Q83 92 93 89Q109 84 125 91V122H3Z" fill="#fff5dd"/>
+  </g>
+  <path d="M20 45Q18 32 21 21Q31 25 38 33ZM108 45Q110 32 107 21Q97 25 90 33Z" fill="#ffcfab"/>
+  <use href="#face" fill="none" stroke="#69371f" stroke-width="4.4" stroke-linejoin="round"/>
+  <use href="#eye" x="40" y="66"/><use href="#eye" x="88" y="66"/>
+  <g fill="#f46c45"><ellipse cx="32" cy="81" rx="8" ry="4"/><ellipse cx="96" cy="81" rx="8" ry="4"/></g>
+  <path fill="#532c24" d="M58 79C55 73 73 73 70 79L66 83Q64 85 62 83Z"/>
+  <path d="M64 82V86M53 86Q58 93 64 86Q70 93 75 86" stroke="#532c24" stroke-linecap="round" stroke-width="3.6" fill="none"/>
+</svg>
